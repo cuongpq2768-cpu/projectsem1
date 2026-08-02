@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>260 Câu Ôn Giải Phẫu Đại Cương</title>
+<style>
+  :root{
+    --parchment:#F2ECDD;
+    --parchment-deep:#E8DFC8;
+    --ink:#2B241A;
+    --ink-soft:#5C5340;
+    --artery:#A8362B;
+    --artery-deep:#7E241C;
+    --vein:#2E5D6B;
+    --vein-deep:#1F454F;
+    --bone:#D8C79A;
+    --bone-line:#B39F6E;
+    --nerve:#C9A227;
+    --good:#3E7A4B;
+    --good-bg:#DCEBDD;
+    --bad:#A8362B;
+    --bad-bg:#F3DBD6;
+    --panel:#FBF8F0;
+    --shadow:0 2px 0 rgba(43,36,26,0.08), 0 8px 20px rgba(43,36,26,0.10);
+    --radius:14px;
+    --serif:'Iowan Old Style','Palatino Linotype','Book Antiqua',Georgia,'Noto Serif',serif;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:
+      radial-gradient(1100px 700px at 12% -8%, rgba(168,54,43,0.06), transparent 60%),
+      radial-gradient(1000px 800px at 100% 0%, rgba(46,93,107,0.06), transparent 55%),
+      var(--parchment);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* subtle paper grain */
+  body::before{
+    content:"";
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(43,36,26,0.015) 0px, rgba(43,36,26,0.015) 1px, transparent 1px, transparent 3px);
+    opacity:0.6;
+  }
+
+  .wrap{
+    position:relative; z-index:1;
+    max-width:880px;
+    margin:0 auto;
+    padding:28px 18px 90px;
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:16px;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+  }
+  .brand{display:flex; align-items:center; gap:14px;}
+  .brand .sigil{
+    width:46px;height:46px;flex:0 0 auto;
+  }
+  .brand h1{
+    font-family:var(--serif);
+    font-size:22px;
+    line-height:1.15;
+    margin:0;
+    letter-spacing:0.2px;
+  }
+  .brand p{
+    margin:2px 0 0;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    letter-spacing:0.4px;
+    text-transform:uppercase;
+  }
+
+  .stat-pill{
+    background:var(--panel);
+    border:1px solid var(--bone-line);
+    border-radius:999px;
+    padding:8px 16px;
+    font-size:13px;
+    font-weight:600;
+    box-shadow:var(--shadow);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .stat-pill b{color:var(--artery-deep); font-variant-numeric:tabular-nums;}
+
+  /* ---------- PROGRESS BAR ---------- */
+  .progress-shell{
+    position:sticky; top:0; z-index:20;
+    background:linear-gradient(180deg, var(--parchment) 70%, transparent);
+    padding:10px 0 14px;
+    margin: 0 -18px 6px;
+    padding-left:18px; padding-right:18px;
+  }
+  .progress-track{
+    height:10px;
+    border-radius:999px;
+    background:var(--parchment-deep);
+    border:1px solid var(--bone-line);
+    overflow:hidden;
+    position:relative;
+  }
+  .progress-fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg, var(--vein) 0%, var(--artery) 100%);
+    transition:width .35s ease;
+    border-radius:999px 0 0 999px;
+  }
+  .progress-labels{
+    display:flex; justify-content:space-between;
+    font-size:11.5px; color:var(--ink-soft); margin-top:6px;
+    font-variant-numeric:tabular-nums;
+  }
+
+  /* ---------- CONTROLS ---------- */
+  .controls{
+    display:flex; gap:10px; flex-wrap:wrap; margin-bottom:22px;
+  }
+  .btn{
+    font-family:var(--sans);
+    font-size:13.5px; font-weight:600;
+    padding:9px 16px;
+    border-radius:10px;
+    border:1px solid var(--bone-line);
+    background:var(--panel);
+    color:var(--ink);
+    cursor:pointer;
+    box-shadow:var(--shadow);
+    transition:transform .12s ease, box-shadow .12s ease, background .15s ease;
+    display:inline-flex; align-items:center; gap:7px;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn:active{transform:translateY(0);}
+  .btn.primary{
+    background:var(--artery);
+    border-color:var(--artery-deep);
+    color:#FBF3EF;
+  }
+  .btn.primary:hover{background:var(--artery-deep);}
+  .btn.ghost{background:transparent;}
+  .btn.small{padding:6px 12px; font-size:12.5px;}
+
+  select.jump{
+    font-family:var(--sans);
+    font-size:13.5px; font-weight:600;
+    padding:9px 12px;
+    border-radius:10px;
+    border:1px solid var(--bone-line);
+    background:var(--panel);
+    color:var(--ink);
+    cursor:pointer;
+    box-shadow:var(--shadow);
+    max-width:150px;
+  }
+
+  /* ---------- QUESTION CARD ---------- */
+  .card{
+    background:var(--panel);
+    border:1px solid var(--bone-line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:26px 26px 22px;
+    margin-bottom:18px;
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";
+    position:absolute; left:0; top:0; bottom:0; width:5px;
+    background:linear-gradient(180deg, var(--artery), var(--vein));
+  }
+
+  .q-meta{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:10px;
+  }
+  .q-number{
+    font-family:var(--serif);
+    font-size:14px;
+    color:var(--artery-deep);
+    font-weight:700;
+    letter-spacing:0.3px;
+  }
+  .q-flag{
+    font-size:11px;
+    padding:3px 10px;
+    border-radius:999px;
+    font-weight:700;
+    letter-spacing:0.3px;
+    display:none;
+  }
+  .q-flag.show{display:inline-block;}
+  .q-flag.correct{background:var(--good-bg); color:var(--good);}
+  .q-flag.wrong{background:var(--bad-bg); color:var(--bad);}
+
+  .q-text{
+    font-family:var(--serif);
+    font-size:19px;
+    line-height:1.5;
+    margin:0 0 18px;
+    color:var(--ink);
+  }
+
+  .opts{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px;}
+  .opt{
+    display:flex; align-items:flex-start; gap:12px;
+    padding:12px 14px;
+    border-radius:10px;
+    border:1.5px solid var(--parchment-deep);
+    background:#fff;
+    cursor:pointer;
+    transition:border-color .15s ease, background .15s ease, transform .1s ease;
+    font-size:15px;
+    line-height:1.45;
+  }
+  .opt:hover{border-color:var(--vein); background:#FAFCFC;}
+  .opt .letter{
+    flex:0 0 auto;
+    width:26px; height:26px;
+    border-radius:50%;
+    background:var(--parchment-deep);
+    color:var(--ink-soft);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:13px;
+    font-family:var(--serif);
+    transition:background .15s ease, color .15s ease;
+  }
+  .opt.selected{border-color:var(--vein); background:#EEF5F6;}
+  .opt.selected .letter{background:var(--vein); color:#fff;}
+
+  .opt.correct{
+    border-color:var(--good); background:var(--good-bg);
+  }
+  .opt.correct .letter{background:var(--good); color:#fff;}
+  .opt.incorrect{
+    border-color:var(--bad); background:var(--bad-bg);
+  }
+  .opt.incorrect .letter{background:var(--bad); color:#fff;}
+  .opt.disabled{cursor:default;}
+  .opt.disabled:hover{border-color:inherit;}
+
+  .opt-check{
+    margin-left:auto; flex:0 0 auto; font-size:16px; opacity:0; transition:opacity .15s ease;
+  }
+  .opt.correct .opt-check, .opt.incorrect .opt-check{opacity:1;}
+
+  .nav-row{
+    display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:6px;
+  }
+  .nav-row .side{display:flex; gap:8px;}
+
+  /* ---------- SUMMARY ---------- */
+  .summary{
+    display:none;
+    text-align:center;
+    padding:40px 24px;
+    background:var(--panel);
+    border:1px solid var(--bone-line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+  }
+  .summary.show{display:block;}
+  .summary h2{font-family:var(--serif); font-size:28px; margin:0 0 6px;}
+  .summary .score{
+    font-family:var(--serif);
+    font-size:56px;
+    font-weight:700;
+    margin:12px 0;
+    background:linear-gradient(90deg, var(--vein), var(--artery));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .summary p{color:var(--ink-soft); font-size:14px; margin:4px 0 20px;}
+  .summary .actions{display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
+
+  .wrong-list{
+    text-align:left; margin-top:26px; padding-top:20px; border-top:1px dashed var(--bone-line);
+  }
+  .wrong-list h3{font-family:var(--serif); font-size:15px; margin:0 0 12px; color:var(--ink-soft);}
+  .wrong-item{
+    display:flex; gap:10px; padding:8px 0; font-size:13.5px; border-bottom:1px solid var(--parchment-deep);
+    cursor:pointer;
+  }
+  .wrong-item:hover{color:var(--artery-deep);}
+  .wrong-item b{flex:0 0 30px; color:var(--artery-deep);}
+
+  /* ---------- REVIEW GRID (jump map) ---------- */
+  .grid-toggle{margin-bottom:14px;}
+  .grid-panel{
+    display:none;
+    background:var(--panel);
+    border:1px solid var(--bone-line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:18px;
+    margin-bottom:18px;
+  }
+  .grid-panel.show{display:block;}
+  .grid-panel h3{font-family:var(--serif); font-size:14px; margin:0 0 12px; color:var(--ink-soft); font-weight:600;}
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(38px,1fr));
+    gap:6px;
+  }
+  .grid button{
+    aspect-ratio:1;
+    border-radius:7px;
+    border:1px solid var(--bone-line);
+    background:#fff;
+    font-size:11.5px;
+    font-weight:700;
+    color:var(--ink-soft);
+    cursor:pointer;
+    font-variant-numeric:tabular-nums;
+    transition:transform .1s ease;
+  }
+  .grid button:hover{transform:scale(1.08);}
+  .grid button.g-current{outline:2px solid var(--ink); outline-offset:1px;}
+  .grid button.g-correct{background:var(--good-bg); border-color:var(--good); color:var(--good);}
+  .grid button.g-wrong{background:var(--bad-bg); border-color:var(--bad); color:var(--bad);}
+  .grid button.g-unseen{opacity:0.55;}
+
+  footer{
+    text-align:center; margin-top:32px; font-size:11.5px; color:var(--ink-soft); opacity:0.7;
+  }
+
+  kbd{
+    font-family:var(--sans); font-size:10.5px; background:var(--parchment-deep);
+    border:1px solid var(--bone-line); border-radius:4px; padding:1px 5px; margin:0 1px;
+  }
+
+  @media (max-width:560px){
+    .brand h1{font-size:18px;}
+    .card{padding:20px 18px 18px;}
+    .q-text{font-size:17px;}
+    .summary .score{font-size:44px;}
+    .nav-row{flex-wrap:wrap;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <svg class="sigil" viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="22" stroke="#B39F6E" stroke-width="1.5" fill="#F2ECDD"/>
+        <path d="M24 10 C18 10 15 15 15 20 C15 25 18 27 18 31 C18 35 21 38 24 38 C27 38 30 35 30 31 C30 27 33 25 33 20 C33 15 30 10 24 10 Z" stroke="#A8362B" stroke-width="1.6" fill="none"/>
+        <path d="M24 14 L24 34 M19 19 L29 19 M19 29 L29 29" stroke="#2E5D6B" stroke-width="1.3"/>
+      </svg>
+      <div>
+        <h1>260 Câu Tổng Ôn</h1>
+        <p>Giải Phẫu Đại Cương · Trắc nghiệm ghi nhớ</p>
+      </div>
+    </div>
+    <div class="stat-pill">Đúng <b id="scoreNow">0</b> / <span id="answeredNow">0</span> đã làm</div>
+  </header>
+
+  <div class="progress-shell">
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-labels">
+      <span>Câu <b id="curIdx">1</b> / 260</span>
+      <span id="pctLabel">0%</span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn primary" id="btnShuffle">🔀 Trộn câu hỏi</button>
+    <button class="btn" id="btnOrder">🔢 Theo thứ tự</button>
+    <button class="btn" id="btnGridToggle">🗺️ Bản đồ câu hỏi</button>
+    <select class="jump" id="jumpSelect"></select>
+    <button class="btn ghost small" id="btnReset" title="Xoá toàn bộ tiến trình">↺ Làm lại từ đầu</button>
+  </div>
+
+  <div class="grid-panel" id="gridPanel">
+    <h3>Bấm để nhảy đến câu bất kỳ — xanh: đúng · đỏ: sai · mờ: chưa làm</h3>
+    <div class="grid" id="gridInner"></div>
+  </div>
+
+  <div id="quizArea">
+    <div class="card" id="card">
+      <div class="q-meta">
+        <span class="q-number" id="qNumber">CÂU 1 / 260</span>
+        <span class="q-flag" id="qFlag"></span>
+      </div>
+      <p class="q-text" id="qText"></p>
+      <ul class="opts" id="optsList"></ul>
+    </div>
+
+    <div class="nav-row">
+      <div class="side">
+        <button class="btn" id="btnPrev">← Trước</button>
+      </div>
+      <div class="side">
+        <button class="btn" id="btnSkip">Bỏ qua</button>
+        <button class="btn primary" id="btnNext">Câu tiếp →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="summary" id="summary">
+    <h2>Hoàn thành!</h2>
+    <p>Bạn đã trả lời hết 260 câu hỏi</p>
+    <div class="score" id="finalScore">0 / 260</div>
+    <p id="finalPct">0% chính xác</p>
+    <div class="actions">
+      <button class="btn primary" id="btnRestart">Làm lại toàn bộ</button>
+      <button class="btn" id="btnReviewWrong">Chỉ ôn câu sai</button>
+    </div>
+    <div class="wrong-list" id="wrongList" style="display:none;">
+      <h3>Danh sách câu trả lời sai — bấm để xem lại</h3>
+      <div id="wrongItems"></div>
+    </div>
+  </div>
+
+  <footer>
+    Phím tắt: <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd><kbd>5</kbd> chọn đáp án A–E · <kbd>→</kbd> câu tiếp · <kbd>←</kbd> câu trước · Tiến trình được lưu tự động trên máy này.
+  </footer>
+
+</div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  const STORAGE_KEY = "anatomy260_progress_v1";
+  const LETTERS = ["a","b","c","d","e"];
+
+  // ---- State ----
+  let order = QUIZ_DATA.map((_,i)=>i); // indices into QUIZ_DATA in current play order
+  let curPos = 0; // position within `order`
+  let answers = {}; // qNumber -> {picked, correct}
+  let reviewWrongMode = false;
+  let wrongPool = [];
+
+  // ---- Persistence ----
+  function saveState(){
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        order, curPos, answers
+      }));
+    }catch(e){}
+  }
+  function loadState(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return false;
+      const parsed = JSON.parse(raw);
+      if(parsed && Array.isArray(parsed.order) && parsed.order.length === QUIZ_DATA.length){
+        order = parsed.order;
+        curPos = parsed.curPos || 0;
+        answers = parsed.answers || {};
+        return true;
+      }
+    }catch(e){}
+    return false;
+  }
+
+  // ---- DOM refs ----
+  const qNumberEl = document.getElementById('qNumber');
+  const qTextEl = document.getElementById('qText');
+  const qFlagEl = document.getElementById('qFlag');
+  const optsListEl = document.getElementById('optsList');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  const btnSkip = document.getElementById('btnSkip');
+  const progressFill = document.getElementById('progressFill');
+  const curIdxEl = document.getElementById('curIdx');
+  const pctLabelEl = document.getElementById('pctLabel');
+  const scoreNowEl = document.getElementById('scoreNow');
+  const answeredNowEl = document.getElementById('answeredNow');
+  const quizArea = document.getElementById('quizArea');
+  const summaryEl = document.getElementById('summary');
+  const finalScoreEl = document.getElementById('finalScore');
+  const finalPctEl = document.getElementById('finalPct');
+  const wrongListEl = document.getElementById('wrongList');
+  const wrongItemsEl = document.getElementById('wrongItems');
+  const jumpSelect = document.getElementById('jumpSelect');
+  const gridPanel = document.getElementById('gridPanel');
+  const gridInner = document.getElementById('gridInner');
+
+  // ---- Build jump select ----
+  function buildJumpSelect(){
+    jumpSelect.innerHTML = '<option value="">Nhảy đến câu…</option>';
+    QUIZ_DATA.forEach((q)=>{
+      const opt = document.createElement('option');
+      opt.value = q.n;
+      opt.textContent = "Câu " + q.n;
+      jumpSelect.appendChild(opt);
+    });
+  }
+
+  // ---- Build grid map ----
+  function buildGrid(){
+    gridInner.innerHTML = '';
+    QUIZ_DATA.forEach((q)=>{
+      const b = document.createElement('button');
+      b.textContent = q.n;
+      b.dataset.n = q.n;
+      b.addEventListener('click', ()=>{
+        const pos = order.findIndex(idx => QUIZ_DATA[idx].n === q.n);
+        if(pos >= 0){
+          curPos = pos;
+          renderQuestion();
+          gridPanel.classList.remove('show');
+        }
+      });
+      gridInner.appendChild(b);
+    });
+    refreshGrid();
+  }
+  function refreshGrid(){
+    const currentQ = QUIZ_DATA[order[curPos]];
+    Array.from(gridInner.children).forEach(btn=>{
+      const n = parseInt(btn.dataset.n, 10);
+      btn.classList.remove('g-correct','g-wrong','g-unseen','g-current');
+      const rec = answers[n];
+      if(rec){
+        btn.classList.add(rec.correct ? 'g-correct' : 'g-wrong');
+      } else {
+        btn.classList.add('g-unseen');
+      }
+      if(currentQ && currentQ.n === n) btn.classList.add('g-current');
+    });
+  }
+
+  // ---- Stats ----
+  function computeStats(){
+    const answeredKeys = Object.keys(answers);
+    const answeredCount = answeredKeys.length;
+    const correctCount = answeredKeys.filter(k => answers[k].correct).length;
+    return {answeredCount, correctCount};
+  }
+
+  function updateHeaderStats(){
+    const {answeredCount, correctCount} = computeStats();
+    scoreNowEl.textContent = correctCount;
+    answeredNowEl.textContent = answeredCount;
+    const total = order.length;
+    const pct = total ? Math.round((curPos)/total*100) : 0;
+    curIdxEl.textContent = Math.min(curPos+1, total);
+    pctLabelEl.textContent = pct + "%";
+    progressFill.style.width = (Math.min(curPos, total-1)/(total-1||1) * 100).toFixed(1) + "%";
+  }
+
+  // ---- Render current question ----
+  function renderQuestion(){
+    if(curPos >= order.length){
+      showSummary();
+      return;
+    }
+    quizArea.style.display = '';
+    summaryEl.classList.remove('show');
+
+    const q = QUIZ_DATA[order[curPos]];
+    qNumberEl.textContent = "CÂU " + q.n + "  ·  vị trí " + (curPos+1) + "/" + order.length;
+    qTextEl.textContent = q.q;
+    optsListEl.innerHTML = '';
+
+    const rec = answers[q.n];
+    const keys = Object.keys(q.opts);
+
+    keys.forEach((letter)=>{
+      const li = document.createElement('li');
+      li.className = 'opt';
+      li.dataset.letter = letter;
+
+      const letterSpan = document.createElement('span');
+      letterSpan.className = 'letter';
+      letterSpan.textContent = letter.toUpperCase();
+
+      const textSpan = document.createElement('span');
+      textSpan.textContent = q.opts[letter];
+
+      const checkSpan = document.createElement('span');
+      checkSpan.className = 'opt-check';
+
+      li.appendChild(letterSpan);
+      li.appendChild(textSpan);
+      li.appendChild(checkSpan);
+
+      if(rec){
+        li.classList.add('disabled');
+        if(letter === q.ans){
+          li.classList.add('correct');
+          checkSpan.textContent = '✓';
+        } else if(letter === rec.picked && rec.picked !== q.ans){
+          li.classList.add('incorrect');
+          checkSpan.textContent = '✕';
+        }
+      } else {
+        li.addEventListener('click', ()=> selectAnswer(q, letter));
+      }
+
+      optsListEl.appendChild(li);
+    });
+
+    if(rec){
+      qFlagEl.classList.add('show');
+      qFlagEl.classList.toggle('correct', rec.correct);
+      qFlagEl.classList.toggle('wrong', !rec.correct);
+      qFlagEl.textContent = rec.correct ? "✓ Chính xác" : ("✕ Sai — đáp án đúng: " + q.ans.toUpperCase());
+    } else {
+      qFlagEl.classList.remove('show','correct','wrong');
+      qFlagEl.textContent = '';
+    }
+
+    btnPrev.disabled = curPos === 0;
+    btnPrev.style.opacity = curPos === 0 ? 0.45 : 1;
+
+    updateHeaderStats();
+    refreshGrid();
+    saveState();
+  }
+
+  function selectAnswer(q, letter){
+    const correct = letter === q.ans;
+    answers[q.n] = {picked: letter, correct};
+    renderQuestion();
+    // auto-advance slightly after a short delay for a satisfying feel, but let user read first —
+    // instead we just re-render showing correctness and let them click "Next".
+  }
+
+  function goNext(){
+    if(curPos < order.length - 1){
+      curPos++;
+      renderQuestion();
+    } else {
+      curPos = order.length; // trigger summary
+      showSummary();
+    }
+  }
+  function goPrev(){
+    if(curPos > 0){
+      curPos--;
+      renderQuestion();
+    }
+  }
+
+  // ---- Summary ----
+  function showSummary(){
+    quizArea.style.display = 'none';
+    summaryEl.classList.add('show');
+    const {answeredCount, correctCount} = computeStats();
+    const total = QUIZ_DATA.length;
+    finalScoreEl.textContent = correctCount + " / " + total;
+    const pct = total ? Math.round(correctCount/total*100) : 0;
+    finalPctEl.textContent = pct + "% chính xác trên tổng " + total + " câu (" + answeredCount + " đã trả lời)";
+
+    // Build wrong list
+    const wrongNums = Object.keys(answers).filter(k => !answers[k].correct).map(k=>parseInt(k,10)).sort((a,b)=>a-b);
+    wrongPool = wrongNums;
+    wrongItemsEl.innerHTML = '';
+    wrongNums.forEach(n=>{
+      const qd = QUIZ_DATA.find(x=>x.n===n);
+      if(!qd) return;
+      const rec = answers[n];
+      const div = document.createElement('div');
+      div.className = 'wrong-item';
+      div.innerHTML = '<b>#' + n + '</b><span>' + qd.q.slice(0,70) + (qd.q.length>70?'…':'') +
+        ' <br><span style="color:#A8362B">Bạn chọn: ' + rec.picked.toUpperCase() + '</span> · <span style="color:#3E7A4B">Đúng: ' + qd.ans.toUpperCase() + '</span></span>';
+      div.addEventListener('click', ()=>{
+        const pos = order.findIndex(idx => QUIZ_DATA[idx].n === n);
+        if(pos >= 0){
+          curPos = pos;
+          renderQuestion();
+        }
+      });
+      wrongItemsEl.appendChild(div);
+    });
+    wrongListEl.style.display = wrongNums.length ? '' : 'none';
+    updateHeaderStats();
+    saveState();
+  }
+
+  // ---- Controls ----
+  document.getElementById('btnNext').addEventListener('click', goNext);
+  document.getElementById('btnPrev').addEventListener('click', goPrev);
+  document.getElementById('btnSkip').addEventListener('click', goNext);
+
+  document.getElementById('btnShuffle').addEventListener('click', ()=>{
+    order = QUIZ_DATA.map((_,i)=>i);
+    for(let i=order.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [order[i],order[j]]=[order[j],order[i]];
+    }
+    curPos = 0;
+    renderQuestion();
+  });
+
+  document.getElementById('btnOrder').addEventListener('click', ()=>{
+    order = QUIZ_DATA.map((_,i)=>i);
+    curPos = 0;
+    renderQuestion();
+  });
+
+  document.getElementById('btnReset').addEventListener('click', ()=>{
+    if(confirm('Xoá toàn bộ tiến trình đã làm và bắt đầu lại từ câu 1?')){
+      answers = {};
+      order = QUIZ_DATA.map((_,i)=>i);
+      curPos = 0;
+      renderQuestion();
+    }
+  });
+
+  document.getElementById('btnRestart').addEventListener('click', ()=>{
+    answers = {};
+    order = QUIZ_DATA.map((_,i)=>i);
+    curPos = 0;
+    renderQuestion();
+  });
+
+  document.getElementById('btnReviewWrong').addEventListener('click', ()=>{
+    if(!wrongPool.length){ alert('Không có câu sai nào để ôn lại 🎉'); return; }
+    order = wrongPool.map(n => QUIZ_DATA.findIndex(x=>x.n===n));
+    // Clear previous answers only for these, so user can retry
+    wrongPool.forEach(n => { delete answers[n]; });
+    curPos = 0;
+    renderQuestion();
+  });
+
+  document.getElementById('btnGridToggle').addEventListener('click', ()=>{
+    gridPanel.classList.toggle('show');
+  });
+
+  jumpSelect.addEventListener('change', (e)=>{
+    const n = parseInt(e.target.value, 10);
+    if(!n) return;
+    const pos = order.findIndex(idx => QUIZ_DATA[idx].n === n);
+    if(pos >= 0){
+      curPos = pos;
+      renderQuestion();
+    }
+    jumpSelect.value = '';
+  });
+
+  // ---- Keyboard shortcuts ----
+  document.addEventListener('keydown', (e)=>{
+    if(e.target.tagName === 'SELECT') return;
+    const key = e.key;
+    if(['1','2','3','4','5'].includes(key)){
+      const letter = LETTERS[parseInt(key,10)-1];
+      const q = QUIZ_DATA[order[curPos]];
+      if(q && q.opts[letter] && !answers[q.n]){
+        selectAnswer(q, letter);
+      }
+    } else if(key === 'ArrowRight' || key === 'Enter'){
+      goNext();
+    } else if(key === 'ArrowLeft'){
+      goPrev();
+    }
+  });
+
+  // ---- Init ----
+  buildJumpSelect();
+  buildGrid();
+  const restored = loadState();
+  renderQuestion();
+})();
+</script>
+</body>
+</html>
